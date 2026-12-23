@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0E0F12">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<title>Getting to know you · Watchthrough</title>
+<link rel="preload" href="inter-regular.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="inter-display-bold.woff" as="font" type="font/woff" crossorigin>
+<style>@font-face{font-family:WT;font-weight:400;font-display:swap;src:url(inter-regular.woff) format("woff")}@font-face{font-family:WTD;font-weight:700;font-display:swap;src:url(inter-display-bold.woff) format("woff")}
+:root{--ink:#0E0F12;--bone:#F4F2EC;--volt:#C6FF3D;--graphite:#2A2C31;--mist:#9A9CA3;--card:#17181C;--edge:#6B6E77;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--bone);font:17px/1.5 WT,Inter,system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding-left:20px;padding-right:20px}[hidden]{display:none!important}h1:focus,.big:focus{outline:none!important}
+header{padding-top:max(16px,env(safe-area-inset-top))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.label{font:12px/1.4 "SF Mono",Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);margin:0}
+.bar{height:6px;border-radius:3px;background:var(--graphite);margin:8px 8px 0 0}
+.bar i{display:block;position:relative;height:6px;border-radius:3px;background:var(--volt);transition:width .35s ease-out}
+.bar i:after{content:"";position:absolute;right:-8px;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--volt);border:3px solid var(--ink)}
+main{flex:1;padding-top:32px;padding-bottom:32px}
+h1,h2,.btn,.big{font-family:WTD,"Inter Display",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.03em}
+h1{font-size:29px;line-height:1.16;margin:0;outline:none;text-wrap:balance;overflow-wrap:anywhere}
+h2{font-size:20px;margin:36px 0 8px}
+.help{color:var(--mist);margin:10px 0 0}
+.controls{margin-top:24px;display:grid;gap:20px}
+fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:10px}
+legend{padding:0}
+.opt{position:relative;display:flex;align-items:center;gap:14px;min-height:54px;padding:12px 16px;border:1px solid var(--edge);border-radius:14px;background:var(--card);cursor:pointer}
+.opt input{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;margin:0;cursor:pointer}
+.mark{flex:none;width:22px;height:22px;border:2px solid var(--mist);border-radius:6px;display:grid;place-items:center;font:700 14px/1 WT,sans-serif;color:var(--ink)}
+.round .mark{border-radius:50%}
+.on,.opt:has(input:checked){border-color:var(--volt);background:var(--graphite)}
+.on .mark,.opt:has(input:checked) .mark{background:var(--volt);border-color:var(--volt)}
+.opt:has(input:checked) .mark:after{content:"✓"}
+.opt:has(input:disabled){opacity:.5;cursor:default}
+button.opt{width:100%;font:inherit;color:inherit;text-align:left}
+.rank .mark{width:28px;height:28px;border-radius:50%}
+:focus-visible,.opt:has(input:focus-visible){outline:3px solid var(--bone);outline-offset:3px}
+label.f{display:grid;gap:8px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--bone);background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:14px 16px;min-height:54px}
+textarea{min-height:128px;resize:vertical}
+.btn{font-size:18px;min-height:54px;padding:12px 24px;border-radius:16px;border:1px solid var(--edge);background:transparent;color:var(--bone);cursor:pointer}
+.btn.main{background:var(--volt);border-color:var(--volt);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.link{font:inherit;font-size:16px;color:var(--bone);background:none;border:0;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left}
+footer{position:sticky;bottom:0;background:var(--ink);border-top:1px solid var(--graphite)}
+.nav{display:flex;flex-wrap:wrap;gap:12px;padding-top:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.nav .btn.next{flex:1}
+.card{border:1px solid var(--edge);border-radius:22px;background:var(--card);padding:24px 20px;min-height:176px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.big{font-size:32px;line-height:1.12;margin:0}
+.rates{display:grid;gap:10px}
+.rates .btn{width:100%}
+.list{list-style:none;margin:0;padding:0}
+.list button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:baseline;font:inherit;color:inherit;text-align:left;background:none;border:0;border-bottom:1px solid var(--graphite);padding:13px 0;min-height:48px;cursor:pointer}
+.list button span:last-child{color:var(--mist);flex:none}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scale .opt{justify-content:center;padding:0;min-height:60px;font-size:20px}
+.scale .opt:has(input:checked){background:var(--volt);color:var(--ink)}
+.ends{display:flex;justify-content:space-between;color:var(--mist);font-size:15px}
+table{width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed;margin:0 -6px;width:calc(100% + 12px)}
+th{font-weight:400;font-size:14px;color:var(--mist);text-align:left}
+thead td,tbody th{width:44px}
+td .opt{justify-content:center;padding:0;min-height:44px;border-radius:10px}
+.review button{display:block}
+.review small{display:block;color:var(--mist);font-size:15px;line-height:1.4}
+.review b{display:block;font-weight:400;white-space:pre-line;overflow-wrap:anywhere;margin-top:3px}
+.review .none{color:var(--mist)}
+.review .need{display:table;font-size:15px;background:var(--volt);color:var(--ink);border-radius:6px;padding:1px 8px;margin-top:5px}
+.logo{display:block;width:210px;height:auto;margin:16px 0 40px -4px}
+.stack{display:grid;gap:12px;margin-top:28px}
+.note{border-left:3px solid var(--graphite);padding-left:14px;color:var(--mist);margin:24px 0 0}
+.warn{border-color:var(--volt);color:var(--bone)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:340px){h1{font-size:25px}.wrap{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#any{flex-basis:100%;text-align:center;padding:0}
+</style></head><body><div id="app" style="flex:1;display:flex;flex-direction:column"></div><noscript>Please open this page in your phone's normal browser.</noscript>
+<script>
+const API="https://script.google.com/macros/s/AKfycbxLteUvdG3SA8qb8V2UtPeOxGzOh1vuRTLoz_nMK-I-S6BHY577HmuEDN1hqB3Pil21/exec";
+const LOGO="<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"logo\" viewBox=\"110 140 1450 300\" role=\"img\" aria-labelledby=\"title\"><title id=\"title\">Watchthrough</title><g id=\"lettering\" fill=\"#F4F2EC\"><path d=\"M167.597 319L201.625 319L215.551 271.549C218.471 261.494 221.166 250.874 223.861 240.254C226.556 250.874 229.252 261.494 232.059 271.549L245.873 319L280.126 319L316.625 199.695L281.473 199.695L270.692 241.384C267.211 255.506 264.066 270.532 260.809 285.332C257.328 270.532 253.734 255.393 250.028 241.384L238.798 199.695L208.925 199.695L197.582 241.384C193.876 255.506 190.282 270.645 186.688 285.445C183.432 270.645 180.175 255.506 176.581 241.384L165.687 199.695L131.098 199.695Z\"/><path d=\"M351.454 321.034C369.647 321.034 379.867 313.803 386.156 302.166L386.605 302.166L386.605 319L418.949 319L418.949 238.108C418.949 212.574 400.306 197.209 367.85 197.209C335.282 197.209 315.966 212.8 314.506 237.43L345.614 237.43C346.4 228.278 354.486 221.952 366.84 221.952C378.969 221.952 386.268 228.052 386.268 236.865L386.268 237.656C386.268 245.338 378.632 246.355 356.957 248.502C332.25 250.761 310.687 258.444 310.687 285.332C310.687 309.171 327.758 321.034 351.454 321.034ZM360.663 297.873C349.545 297.873 342.357 292.902 342.357 284.429C342.357 274.938 351.342 270.532 362.684 268.838C373.353 267.143 382.675 265.561 386.493 263.415L386.493 275.39C386.493 288.27 376.61 297.873 360.663 297.873Z\"/><path d=\"M497.223 199.695L472.966 199.695L472.966 167.157L439.836 167.157L439.836 199.695L419.396 199.695L419.396 225.793L439.836 225.793L439.836 287.366C439.836 309.058 451.852 319 477.907 319L497.223 319L497.223 292.902L484.533 292.902C475.549 292.902 472.966 290.304 472.966 282.169L472.966 225.793L497.223 225.793Z\"/><path d=\"M554.285 321.711C585.843 321.711 608.528 301.714 609.988 274.148L577.757 274.148C575.623 286.688 568.098 294.823 554.734 294.823C538.113 294.823 528.118 281.152 528.118 259.46C528.118 237.656 538.001 223.872 554.734 223.872C567.986 223.872 576.297 232.12 577.981 244.321L609.988 244.321C607.854 216.529 585.506 196.983 554.285 196.983C518.685 196.983 494.764 222.517 494.764 259.46C494.764 296.404 518.572 321.711 554.285 321.711Z\"/><path d=\"M647.934 252.682C647.934 234.153 657.48 225.906 671.182 225.906C684.995 225.906 692.969 234.379 692.969 250.422L692.969 319L725.986 319L725.986 244.321C725.986 214.156 709.702 197.209 684.433 197.209C667.7 197.209 655.908 204.553 647.934 217.658L647.934 150.662L614.805 150.662L614.805 319L647.934 319Z\"/><path d=\"M804.973 199.695L780.716 199.695L780.716 167.157L747.586 167.157L747.586 199.695L727.146 199.695L727.146 225.793L747.586 225.793L747.586 287.366C747.586 309.058 759.602 319 785.657 319L804.973 319L804.973 292.902L792.283 292.902C783.299 292.902 780.716 290.304 780.716 282.169L780.716 225.793L804.973 225.793Z\"/><path d=\"M842.059 252.682C842.059 234.153 851.605 225.906 865.307 225.906C879.12 225.906 887.094 234.379 887.094 250.422L887.094 319L920.111 319L920.111 244.321C920.111 214.156 903.827 197.209 878.558 197.209C861.825 197.209 850.033 204.553 842.059 217.658L842.059 150.662L808.93 150.662L808.93 319L842.059 319Z\"/><path d=\"M930.555 319L963.684 319L963.684 254.376C963.684 236.413 973.68 226.923 987.268 226.923C992.884 226.923 999.06 227.375 1001.531 227.488L1001.531 199.13C998.836 199.017 995.579 198.904 991.761 198.904C976.15 198.904 967.166 205.683 962.786 220.031L962.449 220.031L962.449 199.695L930.555 199.695Z\"/><path d=\"M1058.459 321.711C1094.509 321.711 1118.766 296.856 1118.766 259.46C1118.766 222.065 1094.509 196.983 1058.459 196.983C1022.521 196.983 998.264 222.065 998.264 259.46C998.264 296.856 1022.521 321.711 1058.459 321.711ZM1058.459 294.71C1042.399 294.71 1031.618 281.604 1031.618 259.46C1031.618 237.204 1042.512 223.985 1058.459 223.985C1074.518 223.985 1085.412 237.204 1085.412 259.46C1085.412 281.604 1074.631 294.71 1058.459 294.71Z\"/><path d=\"M1165.72 321.486C1182.79 321.486 1194.806 313.803 1202.78 300.246L1202.78 319L1235.236 319L1235.236 199.695L1202.219 199.695L1202.219 266.013C1202.219 284.542 1192.673 292.789 1178.972 292.789C1165.158 292.789 1157.184 284.316 1157.184 268.273L1157.184 199.695L1124.055 199.695L1124.055 274.374C1124.055 304.539 1140.451 321.486 1165.72 321.486Z\"/><path d=\"M1302.095 367.807C1336.46 367.807 1360.044 352.216 1360.044 314.368L1360.044 199.695L1327.363 199.695L1327.363 216.981L1327.251 216.981C1319.726 203.762 1307.373 197.209 1291.987 197.209C1261.665 197.209 1240.889 222.63 1240.889 258.444C1240.889 294.032 1261.216 319.113 1292.212 319.113C1307.71 319.113 1320.176 312.786 1327.251 298.777L1327.363 298.777L1327.363 317.079C1327.363 334.252 1318.266 343.29 1302.095 343.29C1289.741 343.29 1280.981 338.206 1278.623 329.168L1246.728 329.168C1250.098 352.329 1268.403 367.807 1302.095 367.807ZM1300.747 292.45C1284.687 292.45 1274.243 279.91 1274.243 257.992C1274.243 236.074 1284.687 223.646 1300.747 223.646C1317.48 223.646 1328.598 237.204 1328.598 257.992C1328.598 278.893 1317.48 292.45 1300.747 292.45Z\"/><path d=\"M1403.934 252.682C1403.934 234.153 1413.48 225.906 1427.182 225.906C1440.995 225.906 1448.969 234.379 1448.969 250.422L1448.969 319L1481.986 319L1481.986 244.321C1481.986 214.156 1465.702 197.209 1440.433 197.209C1423.7 197.209 1411.908 204.553 1403.934 217.658L1403.934 150.662L1370.805 150.662L1370.805 319L1403.934 319Z\"/></g><g id=\"progress\" fill=\"#C6FF3D\"><rect x=\"130\" y=\"384\" width=\"1390\" height=\"20\" rx=\"10\"/><circle cx=\"1518\" cy=\"394\" r=\"34\" fill=\"#0E0F12\"/><circle cx=\"1518\" cy=\"394\" r=\"24\"/></g></svg>\n";
+// One source for every question. n = question number. req = starred (important, never locked). Numbers follow the question list; 4, 10, 15, 28 and 37 are kept for the talk.
+const PARTS = ["You","Where you want to go","What you like","What feels comfortable","Your real time","Where and with what","Your page and brands","Working together"];
+const VOICE = "I'd rather send a voice note";
+const Q = [
+ {n:1,p:0,req:1,q:"What should people feel after watching you?",h:"Pick up to 3.",c:[{k:"a",t:"many",max:3,o:["Calm","Cheerful","Inspired","Understood","Entertained","More confident","Better dressed","They learned something"],other:1}]},
+ {n:2,p:0,q:"Which 3 words would your best friend use for you?",c:[{k:"a",t:"words",count:3}]},
+ {n:3,p:0,q:"What can you talk about for an hour without getting bored?",c:[{k:"a",t:"text"},{k:"v",t:"tick",l:VOICE}]},
+ {n:5,p:0,q:"What is a normal week like for you?",c:[{k:"a",t:"text"},{k:"v",t:"tick",l:VOICE}]},
+
+ {n:6,p:1,req:1,q:"Why do you want to create?",h:"Tap your top 3, the most important first.",c:[{k:"a",t:"rank",max:3,o:["Income","Brand deals","A community","My own brand or product","Creative joy","Being known for something","A full-time career"]}]},
+ {n:7,p:1,req:1,q:"It is one year from now and you are happy with your page. What happened?",c:[{k:"a",t:"text"}]},
+ {n:8,p:1,req:1,q:"Finish the line: “I want to be known as the girl who …”",c:[{k:"a",t:"text",l:"I want to be known as the girl who …"}]},
+ {n:9,p:1,q:"What do you never want to be known for?",c:[{k:"a",t:"text"}]},
+
+ {n:11,p:2,req:1,q:"Is this topic you?",h:"19 quick cards. Go with your first feeling.",c:[{k:"a",t:"deck",r:["Love it","Sometimes","Not me"],o:["Everyday outfits","Ethnic and festive wear","Workwear","Budget finds","Luxury","Thrift and restyling","Makeup","Skincare and hair","Jewellery and bags","Home and decor","Food and cafes","Travel","Places in my city","Fitness and wellness","Pets","Books and films","Relationships and family","Money and career","Humour"]}]},
+ {n:12,p:2,req:1,q:"If you could keep only two topics for a year, which two?",h:"Topics you love come first.",c:[{k:"a",t:"many",max:2,min:2,from:11}]},
+ {n:13,p:2,q:"How would you describe your own style, and where do you usually shop?",c:[{k:"a",t:"text",l:"My style"},{k:"b",t:"text",l:"Where I shop"}]},
+ {n:14,p:2,q:"Which creators do you enjoy, and what do you like about each?",h:"3 to 5 is perfect. A name or a link is fine.",c:[{k:"a",t:"rows",start:3,max:5,f:["Name or link","What I like"],one:"Creator"}]},
+
+ {n:16,p:3,req:1,q:"Would you make a video like this?",h:"14 quick cards.",c:[{k:"a",t:"deck",r:["Yes, love it","I would try","No"],o:["Talking to camera","Voice-over, with no talking on camera","Text on screen with music","Outfit change or transition","Get ready with me","Day in my life","Styling tips: one piece worn three ways","Try-on or shopping haul","Acting out a funny situation","Telling a personal story","Dancing or trending audio","Only hands, details or outfits, no face","Filming with a friend or family member","Street or public filming"]}]},
+ {n:17,p:3,req:1,q:"How do you feel in front of a camera today?",c:[{k:"a",t:"scale",lo:"Very shy",hi:"At home"}]},
+ {n:18,p:3,req:1,q:"Which language feels most natural on camera?",c:[{k:"a",t:"one",o:["Hindi","English","Hinglish","Punjabi"],other:1}]},
+ {n:19,p:3,req:1,q:"What is off limits?",h:"Tick all that apply. You never need to say why.",c:[{k:"a",t:"many",o:["My family","My partner or relationships","My home","My workplace","My exact location","Certain clothes","Money","Religion","Politics"],none:"Nothing is off limits",other:1}]},
+ {n:20,p:3,q:"Is there a kind of clothing, angle or edit you do not want us to use?",c:[{k:"a",t:"text"}]},
+ {n:21,p:3,q:"How do you feel about negative comments?",c:[{k:"a",t:"one",o:["They do not bother me","They bother me a little","They bother me a lot, please help me with them"]}]},
+
+ {n:22,p:4,req:1,q:"How many days a month can you film?",c:[{k:"a",t:"one",o:["1 day","2 days","3 to 4 days","5 to 8 days","More","Not sure yet"]}]},
+ {n:23,p:4,req:1,q:"How long is one filming day?",c:[{k:"a",t:"one",o:["1 hour","2 to 3 hours","Half a day","Full day"]}]},
+ {n:24,p:4,req:1,q:"Which days and times usually work?",h:"Tap every slot that suits you.",c:[{k:"a",t:"grid",rows:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],cols:["Morning","Afternoon","Evening"]}]},
+ {n:25,p:4,q:"How many outfits can you comfortably shoot in one go?",c:[{k:"a",t:"one",o:["1 to 2","3 to 4","5 or more"]}]},
+ {n:26,p:4,req:1,q:"Beyond filming, how many hours a week can you give?",c:[{k:"a",t:"one",o:["Under 1 hour","1 to 3 hours","3 to 5 hours","More","Not sure yet"]}]},
+ {n:27,p:4,q:"Any weeks in the next three months when you are away or busy?",c:[{k:"a",t:"text",l:"Dates"}]},
+
+ {n:29,p:5,req:1,q:"Where can you film easily?",h:"Tick all that work.",c:[{k:"a",t:"many",o:["Home","Terrace or balcony","Cafes","Parks","Streets and markets","Malls","A friend's place","Studio","While travelling","My workplace"],other:1}]},
+ {n:30,p:5,q:"Does your employer allow filming at work?",when:s=>((s[29]||{}).a||[]).includes("My workplace"),c:[{k:"a",t:"one",o:["Yes","No","Not sure","Does not apply"]}]},
+ {n:31,p:5,req:1,q:"What do you have for filming?",c:[{k:"b",t:"line",l:"Phone model",opt:1},{k:"a",t:"many",o:["Phone","Tripod","Mic","Light"],none:"None of these"}]},
+ {n:32,p:5,req:1,q:"Who can film you?",h:"Tick all that apply.",c:[{k:"a",t:"many",o:["A friend","Family","I need someone from the team"],none:"Nobody"}]},
+ {n:33,p:5,q:"Who edits today?",c:[{k:"a",t:"one",o:["Me","Someone else","I would like you to do it all"]}]},
+ {n:34,p:5,q:"Is there a monthly amount you are happy to spend on clothes, props or places?",h:"A range is fine.",c:[{k:"a",t:"line",l:"Amount in rupees"},{k:"v",t:"tick",l:"I would rather talk about it"}]},
+
+ {n:35,p:6,q:"May we change your bio, highlights, covers and pinned posts?",c:[{k:"a",t:"one",o:["Yes","Ask me each time","No"]}]},
+ {n:36,p:6,q:"Which of your own posts do you like most, never mind the numbers?",c:[{k:"a",t:"line",l:"Link, or a few words about the post"},{k:"b",t:"text",l:"Why I like it"}]},
+ {n:38,p:6,q:"Are you tied to any brand now, or barred from working with others?",c:[{k:"a",t:"text"}]},
+ {n:39,p:6,q:"Which are your dream brands, and which would you refuse?",c:[{k:"a",t:"text",l:"Dream brands"},{k:"b",t:"text",l:"Brands I would refuse"}]},
+ {n:40,p:6,q:"Would you share Instagram Insights screenshots with us?",h:"Screenshots only. We will never ask for a password.",c:[{k:"a",t:"one",o:["Yes","Later","No"]}]},
+
+ {n:41,p:7,req:1,q:"How should we talk?",c:[{k:"a",t:"many",o:["WhatsApp","Call","Email"]},{k:"b",t:"line",l:"Best time",opt:1}]},
+ {n:42,p:7,req:1,q:"How much do you want to decide?",c:[{k:"a",t:"one",o:["Show me everything","Show me the main things","Surprise me"]}]},
+ {n:43,p:7,q:"How should we give you feedback?",c:[{k:"a",t:"one",o:["Direct","Gently","In a call"]}]},
+ {n:44,p:7,q:"Anything we forgot to ask?",c:[{k:"a",t:"text"},{k:"v",t:"tick",l:VOICE}]}
+];
+
+// Shared by the form and the Google script: what counts as answered, and how an answer reads.
+const shown=()=>Q.filter(q=>!q.when||q.when(S.a)), byN=n=>Q.find(q=>q.n===n);
+const val=(q,c)=>(S.a[q.n]||{})[c.k];
+// Question 12 only offers topics that question 11 did not turn down.
+function pool(c){const all=byN(c.from).c[0].o,r=(S.a[c.from]||{}).a||{},w={0:0,1:1};
+  const p=all.filter(o=>r[o]!==2).sort((x,y)=>(w[r[x]]??2)-(w[r[y]]??2));return p.length<2?all:p}
+const picks=(q,c)=>{const v=val(q,c)||[];return c.from?v.filter(o=>pool(c).includes(o)):v};
+const otherOf=(q,c)=>((S.a[q.n]||{})[c.k+"_other"]||"").trim();
+function filled(q,c){const v=val(q,c);
+  if(c.t==="many"){const p=picks(q,c);return p.length>=(c.min||1)&&!(p.length===1&&p[0]==="Other"&&!otherOf(q,c))}
+  if(c.t==="one")return !!v&&!(v==="Other"&&!otherOf(q,c));
+  if(c.t==="rank")return (v||[]).length===c.max;
+  if(c.t==="deck")return c.o.every(o=>v&&v[o]!=null);
+  if(c.t==="grid")return (v||[]).length>0;
+  if(c.t==="rows"||c.t==="words")return (v||[]).some(r=>[].concat(r).some(x=>x&&x.trim()));
+  if(c.t==="tick")return !!v;
+  return !!(v&&String(v).trim())}
+const done=q=>q.req?q.c.filter(c=>!c.opt).every(c=>filled(q,c)):q.c.some(c=>filled(q,c));
+const missing=()=>shown().filter(q=>q.req&&!done(q));
+function lines(q){const out=[];for(const c of q.c){const v=val(q,c);let t="";
+  if(c.t==="many"){t=picks(q,c).map(o=>o==="Other"?"Other: "+(otherOf(q,c)||"(not filled in)"):o).join(", ")}
+  else if(c.t==="one")t=v==="Other"?"Other: "+(otherOf(q,c)||"(not filled in)"):v||"";
+  else if(c.t==="rank")t=(v||[]).map((o,i)=>`${i+1}. ${o}`).join("\n");
+  else if(c.t==="deck")t=v?c.r.map((r,i)=>{const l=c.o.filter(o=>v[o]===i);return l.length?`${r}: ${l.join(", ")}`:""}).filter(Boolean).join("\n"):"";
+  else if(c.t==="scale")t=v?`${v} of 5 (1 = ${c.lo.toLowerCase()}, 5 = ${c.hi.toLowerCase()})`:"";
+  else if(c.t==="grid")t=c.rows.map(r=>{const l=c.cols.filter(k=>(v||[]).includes(r+" "+k));return l.length?`${r}: ${l.join(", ").toLowerCase()}`:""}).filter(Boolean).join("\n");
+  else if(c.t==="words")t=(v||[]).map(x=>(x||"").trim()).filter(Boolean).join(", ");
+  else if(c.t==="rows")t=(v||[]).filter(r=>r&&r.some(x=>x&&x.trim())).map(r=>(r[0]||"No name given").trim()+(r[1]&&r[1].trim()?": "+r[1].trim():"")).join("\n");
+  else if(c.t==="tick")t=v?c.l:"";
+  else t=(v||"").trim();
+  if(t)out.push((c.l&&c.t!=="tick"&&q.n!==8?c.l+": ":"")+t)}
+  return out.join("\n")}
+
+function sheetRows(){const sh=shown();return Q.map(q=>{const on=sh.includes(q),t=on?lines(q):"";
+  return [q.n,PARTS[q.p],q.q,t,!on?"Not asked":done(q)?"Answered":q.req?(t?"Important: partly answered":"Important: still open"):"No answer"]})}
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let fromReview=false, walk=false, deckAt={};
+// Saving: only changed questions travel, so an old open page cannot overwrite newer answers.
+const LINK=location.hash.slice(1), KEY="wt-gtky-"+LINK.slice(0,8);let S={a:{},pos:null},NAME="",dirty={},inflight={},posDirty=false,finishWant=false,busy=false,fails=0,timer=null,closed=false;
+const pending=()=>posDirty||finishWant||Object.keys(dirty).length>0;
+function backup(){try{const d=Object.fromEntries(Object.keys({...inflight,...dirty}).map(n=>[n,S.a[n]||{}]));Object.keys(d).length?localStorage.setItem(KEY,JSON.stringify(d)):localStorage.removeItem(KEY)}catch(e){}}
+function restore(){try{const d=JSON.parse(localStorage.getItem(KEY))||{};for(const n in d)if(byN(+n)){S.a[n]=d[n];dirty[n]=1}}catch(e){}}
+// credentials:"omit" matters: with it, Google ignores which accounts the phone is signed in to.
+async function call(p){const a=new AbortController(),t=setTimeout(()=>a.abort(),25000);
+  try{const r=await fetch(API,{method:"POST",credentials:"omit",signal:a.signal,body:JSON.stringify(p)});return await r.json()}finally{clearTimeout(t)}}
+function queue(n){if(n)dirty[n]=1;backup();status();clearTimeout(timer);timer=setTimeout(flush,fails?Math.min(30000,1000*2**fails):900)}
+async function flush(){clearTimeout(timer);if(busy||closed||!pending())return;busy=true;
+  const sent=dirty,fin=finishWant,changes={};for(const n in sent)changes[n]=S.a[n]||{};inflight=sent;dirty={};posDirty=false;finishWant=false;status();
+  try{const r=await call({k:LINK,changes,pos:S.pos,finish:fin});if(r&&r.closed){closed=true;Object.assign(dirty,sent)}else if(!r||!r.ok)throw Error("no");fails=0}
+  catch(e){fails++;for(const n in sent)dirty[n]=1;posDirty=true;finishWant=finishWant||fin}
+  // The phone copy is only cleared once Google has confirmed.
+  busy=false;inflight={};backup();status();if(pending()&&!closed)fails?queue():flush()}
+function status(){const e=$("#st");if(!e)return;const bad=fails>0||closed;
+  e.textContent=closed?"This form is closed, so this is not saved. Please message us.":fails?"Not saved yet. Keep this page open, we are trying again.":pending()||busy?"Saving…":e.dataset.done||"Saved";e.style.color=bad?"var(--volt)":""}
+addEventListener("online",flush);document.addEventListener("visibilitychange",()=>{if(document.hidden)flush()});
+function put(q,c,v){(S.a[q.n]=S.a[q.n]||{})[c.k]=v;queue(q.n);nav(q)}
+
+const opt=(type,name,o,on,dis)=>`<label class="opt ${type==="radio"?"round":""}"><input type="${type}" name="${name}" value="${esc(o)}" ${on?"checked":""} ${dis?"disabled":""}><span class="mark" aria-hidden="true"></span><span>${esc(o)}</span></label>`;
+function draw(q,c){const v=val(q,c),id=`c-${c.k}`,lab=c.l||q.q;
+  if(c.t==="text"||c.t==="line"){const f=c.t==="text"?`<textarea id="${id}">${esc(v||"")}</textarea>`:`<input type="text" id="${id}" value="${esc(v||"")}">`;
+    return `<label class="f"><span class="${c.l?"":"sr"}">${esc(lab)}</span>${f}</label>`}
+  if(c.t==="tick")return `<label class="opt"><input type="checkbox" id="${id}" ${v?"checked":""}><span class="mark" aria-hidden="true"></span><span>${esc(c.l)}</span></label>`;
+  if(c.t==="many"||c.t==="one"){const m=c.t==="many",p=m?picks(q,c):[v],o=[...(c.from?pool(c):c.o),...(c.none?[c.none]:[]),...(c.other?["Other"]:[])];
+    return `<fieldset id="${id}"><legend class="sr">${esc(q.q)}</legend>${o.map(x=>opt(m?"checkbox":"radio",id,x,p.includes(x),m&&c.max&&p.length>=c.max&&!p.includes(x))).join("")}${c.other?`<label class="f" id="${id}-ow" ${p.includes("Other")?"":"hidden"}><span>Tell us which</span><input type="text" id="${id}-o" value="${esc((S.a[q.n]||{})[c.k+"_other"]||"")}"></label>`:""}</fieldset>${c.max?`<p class="help" role="status" id="${id}-m" style="margin:0"></p>`:""}`}
+  if(c.t==="scale")return `<fieldset id="${id}"><legend class="sr">${esc(q.q)} 1 is ${esc(c.lo)}, 5 is ${esc(c.hi)}.</legend><div class="scale">${[1,2,3,4,5].map(i=>`<label class="opt"><input type="radio" name="${id}" value="${i}" ${v==i?"checked":""}>${i}</label>`).join("")}</div><div class="ends" aria-hidden="true"><span>${esc(c.lo)}</span><span>${esc(c.hi)}</span></div></fieldset>`;
+  if(c.t==="rank")return `<div class="rank" id="${id}" style="display:grid;gap:10px">${c.o.map(o=>`<button type="button" class="opt" data-o="${esc(o)}"><span class="mark" aria-hidden="true"></span><span>${esc(o)}</span></button>`).join("")}</div><p class="help" role="status" id="${id}-m" style="margin:0"></p>`;
+  if(c.t==="grid")return `<table id="${id}"><thead><tr><td></td>${c.cols.map(k=>`<th scope="col">${k}</th>`).join("")}</tr></thead><tbody>${c.rows.map(r=>`<tr><th scope="row">${r}</th>${c.cols.map(k=>`<td><label class="opt"><input type="checkbox" value="${r} ${k}" aria-label="${r} ${k.toLowerCase()}" ${(v||[]).includes(r+" "+k)?"checked":""}><span class="mark" aria-hidden="true"></span></label></td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  if(c.t==="words")return Array.from({length:c.count},(_,i)=>`<label class="f"><span>Word ${i+1}</span><input type="text" data-w="${i}" value="${esc((v||[])[i]||"")}"></label>`).join("");
+  if(c.t==="rows"){const n=Math.max(c.start,(v||[]).length);return `<div id="${id}" class="controls" style="margin:0">${Array.from({length:n},(_,i)=>`<fieldset><legend class="label" style="margin-bottom:8px">${c.one} ${i+1}</legend>${c.f.map((f,j)=>`<input type="text" data-r="${i}" data-f="${j}" aria-label="${c.one} ${i+1}: ${f}" placeholder="${f}" value="${esc(((v||[])[i]||[])[j]||"")}">`).join("")}</fieldset>`).join("")}${n<c.max?`<button type="button" class="link" id="${id}-add">Add another</button>`:""}</div>`}
+  if(c.t==="deck")return `<div id="${id}"></div>`}
+
+function wire(q,c){const id=`c-${c.k}`,el=document.getElementById(id);
+  if(c.t==="text"||c.t==="line")el.oninput=()=>put(q,c,el.value);
+  if(c.t==="tick")el.onchange=()=>put(q,c,el.checked);
+  if(c.t==="many"||c.t==="one"){const m=c.t==="many",ins=[...el.querySelectorAll(`input[name="${id}"]`)],msg=document.getElementById(id+"-m");
+    const sync=()=>{const n=ins.filter(i=>i.checked).length;if(m&&c.max)ins.forEach(i=>i.disabled=n>=c.max&&!i.checked);
+      if(msg)msg.textContent=n>=c.max?`That is ${c.max}. Untick one to change it.`:`${n} of ${c.max} picked`;
+      const w=document.getElementById(id+"-ow");if(w)w.hidden=!ins.some(i=>i.checked&&i.value==="Other")};
+    ins.forEach(i=>i.onchange=()=>{if(m&&c.none&&i.checked)ins.forEach(j=>{if((i.value===c.none)!==(j.value===c.none))j.checked=false});
+      const v=ins.filter(j=>j.checked).map(j=>j.value);put(q,c,m?v:v[0]);sync()});
+    const o=document.getElementById(id+"-o");if(o)o.oninput=()=>put(q,{k:c.k+"_other"},o.value);sync()}
+  if(c.t==="scale")el.onchange=e=>put(q,c,+e.target.value);
+  if(c.t==="grid")el.onchange=()=>put(q,c,[...el.querySelectorAll("input:checked")].map(i=>i.value));
+  if(c.t==="rank"){const msg=document.getElementById(id+"-m"),bs=[...el.children];
+    const sync=()=>{const v=val(q,c)||[];bs.forEach(b=>{const i=v.indexOf(b.dataset.o);b.classList.toggle("on",i>=0);b.firstChild.textContent=i>=0?i+1:"";b.setAttribute("aria-label",b.dataset.o+(i>=0?`, your number ${i+1}`:""));b.setAttribute("aria-pressed",i>=0);b.style.opacity=v.length>=c.max&&i<0?.5:1});
+      msg.textContent=v.length>=c.max?"That is your top 3. Tap one to take it out.":`${v.length} of ${c.max} picked`};
+    bs.forEach(b=>b.onclick=()=>{let v=[...(val(q,c)||[])],i=v.indexOf(b.dataset.o);if(i>=0)v.splice(i,1);else if(v.length<c.max)v.push(b.dataset.o);put(q,c,v);sync()});sync()}
+  if(c.t==="words")document.querySelectorAll("[data-w]").forEach(i=>i.oninput=()=>{const v=Array.from({length:c.count},(_,j)=>(val(q,c)||[])[j]||"");v[+i.dataset.w]=i.value;put(q,c,v)});
+  if(c.t==="rows"){el.querySelectorAll("input").forEach(i=>i.oninput=()=>{const n=el.querySelectorAll("fieldset").length,v=Array.from({length:n},(_,j)=>[...((val(q,c)||[])[j]||["",""])]);v[+i.dataset.r][+i.dataset.f]=i.value;put(q,c,v)});
+    const add=document.getElementById(id+"-add");if(add)add.onclick=()=>{const n=el.querySelectorAll("fieldset").length;put(q,c,Array.from({length:n+1},(_,j)=>((val(q,c)||[])[j]||["",""])));question(q);document.querySelector(`[data-r="${n}"]`).focus()}}
+  if(c.t==="deck")deck(q,c,el)}
+
+function deck(q,c,el,focus){const v=val(q,c)||{};let i=deckAt[q.n];if(i==null)i=c.o.findIndex(o=>v[o]==null);
+  if(i<0||i>=c.o.length){el.innerHTML=`<p class="big" tabindex="-1" style="outline:none">All ${c.o.length} done.</p><p class="help">Tap one to change it.</p><ul class="list" style="margin-top:12px">${c.o.map((o,j)=>`<li><button type="button" data-j="${j}"><span>${esc(o)}</span><span>${esc(c.r[v[o]]||"Not answered")}</span></button></li>`).join("")}</ul>`;
+    el.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{deckAt[q.n]=+b.dataset.j;deck(q,c,el,1)});if(focus)el.querySelector(".big").focus();return}
+  const o=c.o[i];
+  el.innerHTML=`<div class="card"><p class="label">${i+1} of ${c.o.length}</p><p class="big" tabindex="-1" style="outline:none">${esc(o)}</p></div><div class="rates" style="margin-top:14px">${c.r.map((r,j)=>`<button type="button" class="btn" data-j="${j}" aria-label="${esc(o)}: ${esc(r)}" ${v[o]===j?'style="border-color:var(--volt)" aria-pressed="true"':""}>${esc(r)}</button>`).join("")}</div>${i?`<button type="button" class="link" id="prev">Previous card</button>`:""}`;
+  el.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{const was=c.o.every(x=>v[x]!=null);put(q,c,{...v,[o]:+b.dataset.j});
+    const n=val(q,c);if(was)deckAt[q.n]=c.o.length;else if(deckAt[q.n]!=null&&i+1<c.o.length)deckAt[q.n]=i+1;else{const f=c.o.findIndex(x=>n[x]==null);deckAt[q.n]=f<0?c.o.length:f}
+    deck(q,c,el,1)});
+  const p=$("#prev");if(p)p.onclick=()=>{deckAt[q.n]=i-1;deck(q,c,el,1)};
+  if(focus)el.querySelector(".big").focus()}
+
+// The private key stays in the address, so a reload works. The screen is kept in the history, for the phone's Back button.
+let here="";
+function go(h){if(h!==here)history.pushState({h},"");show(h)}
+function show(h){here=h;deckAt={};route()}
+function nav(q){const b=$("#next");if(!b)return;const d=done(q);b.textContent=d?(fromReview&&!walk?"Back to my answers":"Next"):q.req?"Answer later":"Skip";b.classList.toggle("main",d)}
+function frame(top,main,foot){$("#app").innerHTML=`<header class="wrap">${top}</header><main class="wrap">${main}</main>${foot?`<footer><div class="wrap nav">${foot}</div></footer>`:""}`}
+function question(q){const l=shown(),i=l.indexOf(q);if(S.pos!==q.n){S.pos=q.n;posDirty=true;queue()}
+  frame(`<div class="top"><p class="label">Part ${q.p+1} of 8 · ${PARTS[q.p]}</p><button class="link" id="all">Answers</button></div><div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="${l.length}" aria-valuenow="${i+1}"><i style="width:${(i+1)/l.length*100}%"></i></div>`,
+   `<h1 tabindex="-1">${esc(q.q)}</h1>${q.h?`<p class="help">${esc(q.h)}</p>`:""}<div class="controls">${q.c.map(c=>draw(q,c)).join("")}</div><p class="help" id="st" style="font-size:14px;margin-top:28px"></p>`,
+   `<button class="btn" id="back">Back</button><button class="btn next" id="next"></button>`);
+  q.c.forEach(c=>wire(q,c));nav(q);status();
+  $("#all").onclick=()=>go("answers");
+  $("#back").onclick=()=>{const l=shown(),i=l.indexOf(q);fromReview?go("answers"):go(i?"q"+l[i-1].n:"start")};
+  $("#next").onclick=()=>{const l=shown(),n=walk?missing().find(x=>x.n>q.n):l[l.indexOf(q)+1];go((fromReview&&!walk)||!n?"answers":"q"+n.n)}}
+function start(){const has=Object.keys(S.a).length>0,p=S.pos&&byN(S.pos);
+  frame("",`${LOGO}<h1 tabindex="-1">${has?`Welcome back, ${esc(NAME)}.`:`Hi ${esc(NAME)}! We are starting fresh, so there are no wrong answers.`}</h1><p class="help" style="color:var(--bone)">${has?"Your answers are still here.":"Tell us what feels like you. Skip anything you like. A few questions matter most to us, and you can leave those for later too."}</p><p class="help">Stop at any time. Open the same link again and carry on.</p><div class="stack"><button class="btn main" id="go">${has?"Continue":"Start"}</button>${has?`<button class="btn" id="rev">See my answers</button>`:""}</div><p class="note">Your answers are saved with Watchthrough as you go. This link is only for you, so please do not share it. Please do not write any passwords.</p>`);
+  $("#go").onclick=()=>{fromReview=walk=false;const q=has&&p&&shown().includes(p)?p:Q[0];go("q"+q.n)};if(has)$("#rev").onclick=()=>go("answers")}
+function review(){fromReview=walk=false;const m=missing();
+  frame(`<div class="top"><p class="label">Your answers</p></div>`,`<h1 tabindex="-1">Does this sound like you?</h1><p class="help">Tap any answer to change it.</p>${m.length?`<p class="note warn">${m.length===1?"One important question is":m.length+" important questions are"} still open.</p>`:""}${PARTS.map((p,i)=>`<h2>${p}</h2><ul class="list review">${shown().filter(q=>q.p===i).map(q=>{const t=lines(q);return `<li><button type="button" data-n="${q.n}"><small>${esc(q.q)}</small>${t?`<b>${esc(t)}</b>`:""}${q.req&&!done(q)?`<b class="need">${t?"Not finished yet":"Still open"}</b>`:t?"":`<b class="none">Skipped</b>`}</button></li>`}).join("")}</ul>`).join("")}`,
+   `<button class="btn" id="back">Back</button><button class="btn main next" id="next">${m.length?"Answer the open ones":"Finish"}</button>${m.length?`<button class="link" id="any">Finish anyway, we will talk about the rest</button>`:""}`);
+  const open=(n,all)=>{fromReview=true;walk=!!all;go("q"+n)};
+  document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>open(+b.dataset.n));
+  $("#back").onclick=()=>go(S.pos?"q"+S.pos:"start");$("#next").onclick=()=>m.length?open(m[0].n,true):go("finish");if(m.length)$("#any").onclick=()=>go("finish")}
+function finish(){const m=missing().length;finishWant=true;
+  frame("",`${LOGO}<h1 tabindex="-1">${m?`Thank you, ${esc(NAME)}. We will talk about the rest.`:`That is everything. Thank you, ${esc(NAME)}.`}</h1><p class="help" id="st" role="status" data-done="Your answers have reached Watchthrough. You can close this page." style="font-size:17px"></p><div class="stack"><button class="btn" id="rev">See my answers</button></div><p class="help" style="margin-top:28px">Thought of something else? Open the same link and change it.</p>`);
+  $("#rev").onclick=()=>go("answers");status();flush()}
+function route(){const h=here,m=/^q(\d+)$/.exec(h);
+  if(m){let q=byN(+m[1]);if(q&&!shown().includes(q))q=shown().find(x=>x.n>q.n);q?question(q):start()}
+  else if(h==="answers")review();else if(h==="finish")finish();else start();
+  scrollTo(0,0);const t=$("h1");if(t&&routed)t.focus({preventScroll:true});routed=true}
+let routed=false;
+addEventListener("popstate",e=>{if(NAME)show((e.state&&e.state.h)||"")});
+function note(t,again){frame("",`${LOGO}<h1 tabindex="-1">${t}</h1>${again?`<div class="stack"><button class="btn main" id="go">Try again</button></div>`:""}`);if(again)$("#go").onclick=open_}
+async function open_(){if(!LINK)return note("Please open the full link we sent you.");
+  note("Opening your form…");
+  let r;try{r=await call({k:LINK,load:1})}catch(e){return note("We could not reach your form. Please check your connection.",1)}
+  if(r.closed)return note("This form is closed. Please message Watchthrough.");
+  if(r.denied)return note("Please open the full link we sent you.");
+  if(!r.ok)return note("We could not reach your form. Please check your connection.",1);
+  S=r.state;NAME=r.name;restore();history.replaceState({h:""},"");route();if(pending())flush()}
+addEventListener("hashchange",()=>location.reload());
+open_();
+
+</script></body></html>
