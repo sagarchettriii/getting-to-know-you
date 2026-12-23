@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#F4F2EC">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; frame-src https://www.instagram.com; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<title>What’s your usual? · Watchthrough</title><style>
+@font-face{font-family:"Inter Display";font-weight:700;src:url(InterDisplay-Bold.woff) format("woff");font-display:swap}
+@font-face{font-family:Inter;font-weight:400;src:url(Inter-Regular.woff) format("woff");font-display:swap}
+@font-face{font-family:Inter;font-weight:600;src:url(Inter-SemiBold.woff) format("woff");font-display:swap}
+:root{--ink:#0E0F12;--bone:#F4F2EC;--volt:#C6FF3D;--graphite:#2A2C31;--mist:#9A9CA3;
+--quiet:#5C5E65;   
+--line:#D9D6CC;    
+--side:20px;--ease:cubic-bezier(.2,.8,.2,1);color-scheme:light}
+*,*:before,*:after{box-sizing:border-box}*{margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 17px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bone);min-height:100vh;min-height:100svh}
+h1,h2{font-family:"Inter Display",Inter,sans-serif;font-weight:700;letter-spacing:-.04em;text-wrap:balance}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:480px;margin:auto;padding:0 var(--side)}
+.mark{display:block;height:44px;width:auto;margin-left:-8px;align-self:flex-start}
+.small{font-size:15px;color:var(--quiet)}
+
+.go{display:block;width:100%;min-height:58px;border:0;border-radius:16px;background:var(--ink);color:var(--bone);font-weight:600;font-size:18px}
+.go:active{transform:scale(.98)}
+
+.open .wrap{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:24px;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.open .cup{display:block;width:min(100%,38vh);margin:auto;padding:16px 0}
+.open h1{font-size:clamp(40px,12.4vw,56px);line-height:1}
+.open p{margin-top:14px}.open .go{margin-top:22px}
+@media (max-height:700px){.open .wrap{padding-top:12px;padding-bottom:14px}.open .cup{width:min(80%,29vh);padding:6px 0}.open h1{font-size:40px}.open p{margin-top:8px}.open .go{margin-top:14px}}
+
+.top{position:sticky;top:0;z-index:2;background:var(--bone);padding:12px 0}
+.top .wrap{display:flex;align-items:center;gap:14px}
+.back{width:44px;height:44px;margin-left:-12px;border:0;background:none}
+.bar{flex:1;height:6px;border-radius:9px;background:var(--graphite);position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--volt);transition:width .4s var(--ease)}
+.bar i:after{content:"";position:absolute;right:-9px;top:-6px;width:18px;height:18px;border-radius:50%;background:var(--volt);border:4px solid var(--ink)}
+.n{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.idea h2{font-size:30px;line-height:1.06;margin-top:6px}
+.idea .do{margin-top:10px}
+.vid{margin:18px 0 6px;border-radius:14px;overflow:hidden;background:#fff}
+.vid iframe{display:block;width:100%;border:0}
+.link{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;font-size:15px;text-underline-offset:4px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);list-style:none;gap:10px}
+.facts li{font-size:15px;line-height:1.3;font-weight:600}.facts svg{display:block;width:26px;height:26px;margin-bottom:8px}
+.idea .small{margin-top:10px}
+.say{margin-top:22px}.say label{font-weight:600;display:block;margin-bottom:8px}
+.say textarea{width:100%;min-height:84px;padding:12px 14px;font-size:17px;border:1.5px solid var(--ink);border-radius:14px;background:#fff;resize:vertical}
+.dock{position:sticky;bottom:0;z-index:2;background:var(--bone);border-top:1px solid var(--line);margin-top:24px;padding:12px 0 max(12px,env(safe-area-inset-bottom))}
+.dock .go{margin-top:10px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pick button{min-height:76px;padding:8px 4px;border:1.5px solid var(--ink);border-radius:16px;background:transparent;font-weight:600;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:background .2s}
+.pick svg{width:32px;height:28px}
+.pick button[aria-pressed=true]{background:var(--volt)}
+.pick button[aria-pressed=true] svg{animation:set .45s var(--ease)}
+@keyframes set{0%{transform:translateY(-7px)}60%{transform:translateY(1px)}100%{transform:none}}
+
+.end{background:var(--ink)}
+.end .wrap{padding-top:24px;padding-bottom:32px;color:var(--bone)}
+.end h1{font-size:clamp(32px,9.6vw,44px);line-height:1.04;margin-top:30px}
+.end .out{margin-top:10px;color:#C9C9C6}
+.slip{background:var(--bone);color:var(--ink);margin-top:24px;padding:22px 20px 24px;border-radius:6px;animation:slip .7s var(--ease) both}
+@keyframes slip{from{transform:translateY(40px);opacity:0}}
+.slip h2{font-size:26px;line-height:1.1}
+.slip ol{list-style:none;padding:0;margin:14px 0 24px}
+.slip li{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.slip li svg{width:76px;height:76px;display:block}
+.slip b{display:block;font-weight:600;line-height:1.25}
+.slip .bar{height:8px;margin:0 9px 22px 0}.slip .bar i{width:100%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+[hidden]{display:none!important}h1:focus,h2:focus{outline:none}
+.open p b{font-weight:600}.mark{height:44px}.open h1.mid{font-size:32px;line-height:1.1;margin-bottom:auto}
+.watch{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:12px;border-radius:16px;background:var(--volt);color:var(--ink);font-weight:600;text-decoration:none}
+.st{min-height:22px;margin-top:6px!important;text-align:center}.end .st{text-align:left}
+.dock .wrap>.go:first-child{margin-top:0}
+.rows{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.row{width:100%;display:grid;grid-template-columns:60px 1fr 32px;gap:14px;align-items:center;text-align:left;min-height:76px;padding:8px 12px;border:1.5px solid var(--ink);border-radius:16px;background:transparent;transition:background .2s}
+.row svg{width:60px;height:60px;display:block}.row b{display:block;font-weight:600;line-height:1.25}.row.none{grid-template-columns:1fr 32px;min-height:56px}
+.row[aria-pressed=true]{background:var(--volt)}.row[aria-pressed=true] .small{color:var(--ink)}
+.num{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-style:normal;font-weight:600}
+.row[aria-pressed=true] .num{background:var(--ink);color:var(--bone)}
+.row[aria-pressed=true] svg{background:var(--bone);border-radius:12px}
+.ask{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}.ask .link{min-height:0;font-size:inherit}
+.ask3{margin-top:12px}.ask3 button{min-height:56px;line-height:1.2}
+.say input{width:100%;min-height:54px;padding:12px 14px;font:inherit;font-size:17px;border:1.5px solid var(--ink);border-radius:14px;background:#fff;color:inherit}
+.again{display:block;margin:20px 0 0;min-height:44px;padding:0;background:none;border:0;color:var(--bone);text-decoration:underline;text-underline-offset:4px}
+.end :focus-visible{outline-color:var(--volt)}
+
+.idea #app{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}.idea #app>*{width:100%}.idea .dock{margin-top:auto}.idea main{padding-bottom:24px}
+
+
+.watch{background:transparent;border:1.5px solid var(--ink);margin:14px 0 0}
+
+.never .row[aria-pressed=true]{background:var(--ink);color:var(--bone)}
+.never .row[aria-pressed=true] .small{color:#C9C9C6}
+.never .row[aria-pressed=true] .num{background:var(--bone);color:var(--ink)}
+
+@media (max-height:640px){
+.dock{padding-top:8px;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+.dock .pick button{min-height:48px;flex-direction:row;gap:5px;font-size:15px;white-space:nowrap}.dock .pick svg{flex:none;width:19px;height:17px}
+.dock .go{min-height:48px;margin-top:8px}.st{min-height:20px;margin-top:2px!important}
+.top{padding:4px 0}}
+
+.idea main.wrap{margin-top:0;margin-bottom:0}
+
+
+.why{margin-top:16px;padding-top:18px;border-top:1px solid var(--line)}.why h3{font:600 17px/1.3 Inter,system-ui,sans-serif;margin-top:16px}.why h3:first-child{margin-top:0}.why p{margin-top:4px}
+.why dl{margin:16px 0 0}.why dl div{padding:12px 0;border-top:1px solid var(--line)}.why dl div:last-child{padding-bottom:4px}.why dt{font-size:15px;color:var(--quiet)}.why dd{margin:2px 0 0}
+.why .once{margin:0 0 16px}.why .once+h3{margin-top:0}
+</style></head><body class="open"><svg style="display:none" xmlns="http://www.w3.org/2000/svg"><symbol id="idea-1" viewBox="0 0 100 100"><rect x="24" y="10" width="52" height="80" rx="8" fill="#C6FF3D" stroke="#0E0F12" stroke-width="5"/><path d="M36 26L20 36L27 50L33 47V80H67V47L73 50L80 36L64 26Q50 38 36 26Z" transform="translate(22 9) scale(.56)" fill="#0E0F12"/><rect x="11" y="62" width="78" height="17" rx="8.5" fill="#0E0F12" stroke="#F4F2EC" stroke-width="3"/><path d="M22 70.500H60M68 70.500H78" stroke="#F4F2EC" stroke-width="4" stroke-linecap="round"/></symbol><symbol id="idea-2" viewBox="0 0 100 100"><path d="M12 24H88" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 24V34L18 42V76H34V42L26 34" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round"/><path d="M50 24V34L42 42V84H58V42L50 34" fill="#C6FF3D" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round"/><path d="M74 24V34L66 42V68H82V42L74 34" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round"/></symbol><symbol id="idea-3" viewBox="0 0 100 100"><path d="M36 26L20 36L27 50L33 47V80H67V47L73 50L80 36L64 26Q50 38 36 26Z" fill="#C6FF3D" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round"/><g fill="#0E0F12"><circle cx="50" cy="48" r="3.6"/><circle cx="50" cy="59" r="3.6"/><circle cx="50" cy="70" r="3.6"/></g></symbol><symbol id="idea-4" viewBox="0 0 100 100"><rect x="28" y="12" width="44" height="76" rx="10" fill="#F4F2EC" stroke="#0E0F12" stroke-width="5"/><path d="M30.5 22Q30.5 14.500 38 14.500H62Q69.500 14.500 69.500 22V44H30.500Z" fill="#C6FF3D"/><path d="M39 56H61M39 66H61M39 76H52" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="idea-5" viewBox="0 0 100 100"><rect x="16" y="40" width="68" height="44" rx="6" fill="#C6FF3D" stroke="#0E0F12" stroke-width="5"/><g transform="rotate(-10 18 36)"><rect x="16" y="22" width="68" height="14" rx="3" fill="#0E0F12"/><path d="M34 22L28 36M52 22L46 36M70 22L64 36" stroke="#F4F2EC" stroke-width="5"/></g><path d="M45 55L52 50V74" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="idea-6" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#C6FF3D"/><rect x="66" y="44" width="24" height="12" rx="6" fill="#F4F2EC" stroke="#0E0F12" stroke-width="4" transform="rotate(-38 50 50)"/><circle cx="50" cy="50" r="26" fill="#F4F2EC" stroke="#0E0F12" stroke-width="4"/><circle cx="50" cy="50" r="18" fill="#0E0F12"/></symbol><symbol id="idea-7" viewBox="0 0 100 100"><g fill="#C6FF3D" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round"><path d="M46 50Q18 48 15 22Q42 24 48 48Z"/><path d="M54 50Q82 48 85 22Q58 24 52 48Z"/><path d="M50 50Q34 28 50 7Q66 28 50 50Z"/><path d="M24 48H76L69 91H31Z" fill="#F4F2EC"/></g><g fill="#0E0F12"><rect x="24" y="56" width="24" height="17" rx="7"/><rect x="52" y="56" width="24" height="17" rx="7"/><path d="M44 60H56" stroke="#0E0F12" stroke-width="5"/><path d="M44 81Q50 84 56 80" fill="none" stroke="#0E0F12" stroke-width="4" stroke-linecap="round"/></g></symbol><symbol id="idea-8" viewBox="0 0 100 100"><path d="M20 44V84H80V44" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20H82L90 42H10Z" fill="#C6FF3D" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round"/><path d="M38 21L34 41M62 21L66 41" stroke="#0E0F12" stroke-width="5"/><rect x="28" y="54" width="18" height="30" fill="#0E0F12"/><circle cx="64" cy="64" r="9" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="idea-9" viewBox="0 0 100 100"><path d="M50 88Q22 58 22 40A28 28 0 0 1 78 40Q78 58 50 88Z" fill="#C6FF3D" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round"/><path d="M58 28A15 15 0 1 0 62 48A12.500 12.500 0 0 1 58 28Z" fill="#0E0F12"/></symbol><symbol id="idea-10" viewBox="0 0 100 100"><path d="M50 14A36 36 0 0 0 50 86Z" fill="#C6FF3D"/><path d="M50 14A36 36 0 0 1 50 86Z" fill="#0E0F12"/><circle cx="50" cy="50" r="36" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path fill="#0E0F12" d="M33 32Q33 44 45 44Q33 44 33 56Q33 44 21 44Q33 44 33 32Z"/><path fill="#0E0F12" d="M38 62Q38 68 44 68Q38 68 38 74Q38 68 32 68Q38 68 38 62Z"/><path d="M62 40H74L62 56H74" fill="none" stroke="#F4F2EC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="idea-11" viewBox="0 0 100 100"><path d="M18 86V20H54V86Z" fill="#C6FF3D"/><path d="M10 86H62M18 86V20H54V86" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="45" cy="55" r="3.500" fill="#0E0F12"/><path d="M50 30H84Q90 30 90 36V52Q90 58 84 58H70L60 68V58H56Q50 58 50 52Z" fill="#0E0F12"/><path d="M60 44H80" stroke="#F4F2EC" stroke-width="5" stroke-linecap="round"/></symbol><symbol id="idea-12" viewBox="0 0 100 100"><rect x="37" y="12" width="26" height="44" rx="13" fill="#C6FF3D" stroke="#0E0F12" stroke-width="5"/><path d="M24 44Q24 68 50 68Q76 68 76 44M50 68V86M36 86H64" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 28H54M46 38H54" fill="none" stroke="#0E0F12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="cup-full" viewBox="0 0 32 28"><path d="M5 7H23V21Q23 25 19 25H9Q5 25 5 21Z" fill="currentColor"/><path d="M5 4V21Q5 25 9 25H19Q23 25 23 21V4ZM23 8H26Q30 8 30 12.500Q30 17 26 17H23" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol><symbol id="cup-half" viewBox="0 0 32 28"><path d="M5 16.0H23V21Q23 25 19 25H9Q5 25 5 21Z" fill="currentColor"/><path d="M5 4V21Q5 25 9 25H19Q23 25 23 21V4ZM23 8H26Q30 8 30 12.500Q30 17 26 17H23" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol><symbol id="cup-empty" viewBox="0 0 32 28"><path d="M5 4V21Q5 25 9 25H19Q23 25 23 21V4ZM23 8H26Q30 8 30 12.500Q30 17 26 17H23" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol></svg><div id="app"></div><noscript>Please open this page in your phone's normal browser.</noscript>
+<script>
+const API="https://script.google.com/macros/s/AKfycbxLteUvdG3SA8qb8V2UtPeOxGzOh1vuRTLoz_nMK-I-S6BHY577HmuEDN1hqB3Pil21/exec",MARK="<svg class=\"mark\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 520\" role=\"img\" aria-label=\"Watchthrough\"><g  fill=\"#0E0F12\"><path d=\"M167.597 319L201.625 319L215.551 271.549C218.471 261.494 221.166 250.874 223.861 240.254C226.556 250.874 229.252 261.494 232.059 271.549L245.873 319L280.126 319L316.625 199.695L281.473 199.695L270.692 241.384C267.211 255.506 264.066 270.532 260.809 285.332C257.328 270.532 253.734 255.393 250.028 241.384L238.798 199.695L208.925 199.695L197.582 241.384C193.876 255.506 190.282 270.645 186.688 285.445C183.432 270.645 180.175 255.506 176.581 241.384L165.687 199.695L131.098 199.695Z\"/><path d=\"M351.454 321.034C369.647 321.034 379.867 313.803 386.156 302.166L386.605 302.166L386.605 319L418.949 319L418.949 238.108C418.949 212.574 400.306 197.209 367.85 197.209C335.282 197.209 315.966 212.8 314.506 237.43L345.614 237.43C346.4 228.278 354.486 221.952 366.84 221.952C378.969 221.952 386.268 228.052 386.268 236.865L386.268 237.656C386.268 245.338 378.632 246.355 356.957 248.502C332.25 250.761 310.687 258.444 310.687 285.332C310.687 309.171 327.758 321.034 351.454 321.034ZM360.663 297.873C349.545 297.873 342.357 292.902 342.357 284.429C342.357 274.938 351.342 270.532 362.684 268.838C373.353 267.143 382.675 265.561 386.493 263.415L386.493 275.39C386.493 288.27 376.61 297.873 360.663 297.873Z\"/><path d=\"M497.223 199.695L472.966 199.695L472.966 167.157L439.836 167.157L439.836 199.695L419.396 199.695L419.396 225.793L439.836 225.793L439.836 287.366C439.836 309.058 451.852 319 477.907 319L497.223 319L497.223 292.902L484.533 292.902C475.549 292.902 472.966 290.304 472.966 282.169L472.966 225.793L497.223 225.793Z\"/><path d=\"M554.285 321.711C585.843 321.711 608.528 301.714 609.988 274.148L577.757 274.148C575.623 286.688 568.098 294.823 554.734 294.823C538.113 294.823 528.118 281.152 528.118 259.46C528.118 237.656 538.001 223.872 554.734 223.872C567.986 223.872 576.297 232.12 577.981 244.321L609.988 244.321C607.854 216.529 585.506 196.983 554.285 196.983C518.685 196.983 494.764 222.517 494.764 259.46C494.764 296.404 518.572 321.711 554.285 321.711Z\"/><path d=\"M647.934 252.682C647.934 234.153 657.48 225.906 671.182 225.906C684.995 225.906 692.969 234.379 692.969 250.422L692.969 319L725.986 319L725.986 244.321C725.986 214.156 709.702 197.209 684.433 197.209C667.7 197.209 655.908 204.553 647.934 217.658L647.934 150.662L614.805 150.662L614.805 319L647.934 319Z\"/><path d=\"M804.973 199.695L780.716 199.695L780.716 167.157L747.586 167.157L747.586 199.695L727.146 199.695L727.146 225.793L747.586 225.793L747.586 287.366C747.586 309.058 759.602 319 785.657 319L804.973 319L804.973 292.902L792.283 292.902C783.299 292.902 780.716 290.304 780.716 282.169L780.716 225.793L804.973 225.793Z\"/><path d=\"M842.059 252.682C842.059 234.153 851.605 225.906 865.307 225.906C879.12 225.906 887.094 234.379 887.094 250.422L887.094 319L920.111 319L920.111 244.321C920.111 214.156 903.827 197.209 878.558 197.209C861.825 197.209 850.033 204.553 842.059 217.658L842.059 150.662L808.93 150.662L808.93 319L842.059 319Z\"/><path d=\"M930.555 319L963.684 319L963.684 254.376C963.684 236.413 973.68 226.923 987.268 226.923C992.884 226.923 999.06 227.375 1001.531 227.488L1001.531 199.13C998.836 199.017 995.579 198.904 991.761 198.904C976.15 198.904 967.166 205.683 962.786 220.031L962.449 220.031L962.449 199.695L930.555 199.695Z\"/><path d=\"M1058.459 321.711C1094.509 321.711 1118.766 296.856 1118.766 259.46C1118.766 222.065 1094.509 196.983 1058.459 196.983C1022.521 196.983 998.264 222.065 998.264 259.46C998.264 296.856 1022.521 321.711 1058.459 321.711ZM1058.459 294.71C1042.399 294.71 1031.618 281.604 1031.618 259.46C1031.618 237.204 1042.512 223.985 1058.459 223.985C1074.518 223.985 1085.412 237.204 1085.412 259.46C1085.412 281.604 1074.631 294.71 1058.459 294.71Z\"/><path d=\"M1165.72 321.486C1182.79 321.486 1194.806 313.803 1202.78 300.246L1202.78 319L1235.236 319L1235.236 199.695L1202.219 199.695L1202.219 266.013C1202.219 284.542 1192.673 292.789 1178.972 292.789C1165.158 292.789 1157.184 284.316 1157.184 268.273L1157.184 199.695L1124.055 199.695L1124.055 274.374C1124.055 304.539 1140.451 321.486 1165.72 321.486Z\"/><path d=\"M1302.095 367.807C1336.46 367.807 1360.044 352.216 1360.044 314.368L1360.044 199.695L1327.363 199.695L1327.363 216.981L1327.251 216.981C1319.726 203.762 1307.373 197.209 1291.987 197.209C1261.665 197.209 1240.889 222.63 1240.889 258.444C1240.889 294.032 1261.216 319.113 1292.212 319.113C1307.71 319.113 1320.176 312.786 1327.251 298.777L1327.363 298.777L1327.363 317.079C1327.363 334.252 1318.266 343.29 1302.095 343.29C1289.741 343.29 1280.981 338.206 1278.623 329.168L1246.728 329.168C1250.098 352.329 1268.403 367.807 1302.095 367.807ZM1300.747 292.45C1284.687 292.45 1274.243 279.91 1274.243 257.992C1274.243 236.074 1284.687 223.646 1300.747 223.646C1317.48 223.646 1328.598 237.204 1328.598 257.992C1328.598 278.893 1317.48 292.45 1300.747 292.45Z\"/><path d=\"M1403.934 252.682C1403.934 234.153 1413.48 225.906 1427.182 225.906C1440.995 225.906 1448.969 234.379 1448.969 250.422L1448.969 319L1481.986 319L1481.986 244.321C1481.986 214.156 1465.702 197.209 1440.433 197.209C1423.7 197.209 1411.908 204.553 1403.934 217.658L1403.934 150.662L1370.805 150.662L1370.805 319L1403.934 319Z\"/></g><g id=\"progress\" fill=\"#0E0F12\"><rect x=\"130\" y=\"384\" width=\"1390\" height=\"20\" rx=\"10\"/><circle cx=\"1518\" cy=\"394\" r=\"24\"/></g></svg>\n",MARKD="<svg class=\"mark\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 520\" role=\"img\" aria-label=\"Watchthrough\"><g  fill=\"#F4F2EC\"><path d=\"M167.597 319L201.625 319L215.551 271.549C218.471 261.494 221.166 250.874 223.861 240.254C226.556 250.874 229.252 261.494 232.059 271.549L245.873 319L280.126 319L316.625 199.695L281.473 199.695L270.692 241.384C267.211 255.506 264.066 270.532 260.809 285.332C257.328 270.532 253.734 255.393 250.028 241.384L238.798 199.695L208.925 199.695L197.582 241.384C193.876 255.506 190.282 270.645 186.688 285.445C183.432 270.645 180.175 255.506 176.581 241.384L165.687 199.695L131.098 199.695Z\"/><path d=\"M351.454 321.034C369.647 321.034 379.867 313.803 386.156 302.166L386.605 302.166L386.605 319L418.949 319L418.949 238.108C418.949 212.574 400.306 197.209 367.85 197.209C335.282 197.209 315.966 212.8 314.506 237.43L345.614 237.43C346.4 228.278 354.486 221.952 366.84 221.952C378.969 221.952 386.268 228.052 386.268 236.865L386.268 237.656C386.268 245.338 378.632 246.355 356.957 248.502C332.25 250.761 310.687 258.444 310.687 285.332C310.687 309.171 327.758 321.034 351.454 321.034ZM360.663 297.873C349.545 297.873 342.357 292.902 342.357 284.429C342.357 274.938 351.342 270.532 362.684 268.838C373.353 267.143 382.675 265.561 386.493 263.415L386.493 275.39C386.493 288.27 376.61 297.873 360.663 297.873Z\"/><path d=\"M497.223 199.695L472.966 199.695L472.966 167.157L439.836 167.157L439.836 199.695L419.396 199.695L419.396 225.793L439.836 225.793L439.836 287.366C439.836 309.058 451.852 319 477.907 319L497.223 319L497.223 292.902L484.533 292.902C475.549 292.902 472.966 290.304 472.966 282.169L472.966 225.793L497.223 225.793Z\"/><path d=\"M554.285 321.711C585.843 321.711 608.528 301.714 609.988 274.148L577.757 274.148C575.623 286.688 568.098 294.823 554.734 294.823C538.113 294.823 528.118 281.152 528.118 259.46C528.118 237.656 538.001 223.872 554.734 223.872C567.986 223.872 576.297 232.12 577.981 244.321L609.988 244.321C607.854 216.529 585.506 196.983 554.285 196.983C518.685 196.983 494.764 222.517 494.764 259.46C494.764 296.404 518.572 321.711 554.285 321.711Z\"/><path d=\"M647.934 252.682C647.934 234.153 657.48 225.906 671.182 225.906C684.995 225.906 692.969 234.379 692.969 250.422L692.969 319L725.986 319L725.986 244.321C725.986 214.156 709.702 197.209 684.433 197.209C667.7 197.209 655.908 204.553 647.934 217.658L647.934 150.662L614.805 150.662L614.805 319L647.934 319Z\"/><path d=\"M804.973 199.695L780.716 199.695L780.716 167.157L747.586 167.157L747.586 199.695L727.146 199.695L727.146 225.793L747.586 225.793L747.586 287.366C747.586 309.058 759.602 319 785.657 319L804.973 319L804.973 292.902L792.283 292.902C783.299 292.902 780.716 290.304 780.716 282.169L780.716 225.793L804.973 225.793Z\"/><path d=\"M842.059 252.682C842.059 234.153 851.605 225.906 865.307 225.906C879.12 225.906 887.094 234.379 887.094 250.422L887.094 319L920.111 319L920.111 244.321C920.111 214.156 903.827 197.209 878.558 197.209C861.825 197.209 850.033 204.553 842.059 217.658L842.059 150.662L808.93 150.662L808.93 319L842.059 319Z\"/><path d=\"M930.555 319L963.684 319L963.684 254.376C963.684 236.413 973.68 226.923 987.268 226.923C992.884 226.923 999.06 227.375 1001.531 227.488L1001.531 199.13C998.836 199.017 995.579 198.904 991.761 198.904C976.15 198.904 967.166 205.683 962.786 220.031L962.449 220.031L962.449 199.695L930.555 199.695Z\"/><path d=\"M1058.459 321.711C1094.509 321.711 1118.766 296.856 1118.766 259.46C1118.766 222.065 1094.509 196.983 1058.459 196.983C1022.521 196.983 998.264 222.065 998.264 259.46C998.264 296.856 1022.521 321.711 1058.459 321.711ZM1058.459 294.71C1042.399 294.71 1031.618 281.604 1031.618 259.46C1031.618 237.204 1042.512 223.985 1058.459 223.985C1074.518 223.985 1085.412 237.204 1085.412 259.46C1085.412 281.604 1074.631 294.71 1058.459 294.71Z\"/><path d=\"M1165.72 321.486C1182.79 321.486 1194.806 313.803 1202.78 300.246L1202.78 319L1235.236 319L1235.236 199.695L1202.219 199.695L1202.219 266.013C1202.219 284.542 1192.673 292.789 1178.972 292.789C1165.158 292.789 1157.184 284.316 1157.184 268.273L1157.184 199.695L1124.055 199.695L1124.055 274.374C1124.055 304.539 1140.451 321.486 1165.72 321.486Z\"/><path d=\"M1302.095 367.807C1336.46 367.807 1360.044 352.216 1360.044 314.368L1360.044 199.695L1327.363 199.695L1327.363 216.981L1327.251 216.981C1319.726 203.762 1307.373 197.209 1291.987 197.209C1261.665 197.209 1240.889 222.63 1240.889 258.444C1240.889 294.032 1261.216 319.113 1292.212 319.113C1307.71 319.113 1320.176 312.786 1327.251 298.777L1327.363 298.777L1327.363 317.079C1327.363 334.252 1318.266 343.29 1302.095 343.29C1289.741 343.29 1280.981 338.206 1278.623 329.168L1246.728 329.168C1250.098 352.329 1268.403 367.807 1302.095 367.807ZM1300.747 292.45C1284.687 292.45 1274.243 279.91 1274.243 257.992C1274.243 236.074 1284.687 223.646 1300.747 223.646C1317.48 223.646 1328.598 237.204 1328.598 257.992C1328.598 278.893 1317.48 292.45 1300.747 292.45Z\"/><path d=\"M1403.934 252.682C1403.934 234.153 1413.48 225.906 1427.182 225.906C1440.995 225.906 1448.969 234.379 1448.969 250.422L1448.969 319L1481.986 319L1481.986 244.321C1481.986 214.156 1465.702 197.209 1440.433 197.209C1423.7 197.209 1411.908 204.553 1403.934 217.658L1403.934 150.662L1370.805 150.662L1370.805 319L1403.934 319Z\"/></g><g id=\"progress\" fill=\"#C6FF3D\"><rect x=\"130\" y=\"384\" width=\"1390\" height=\"20\" rx=\"10\"/><circle cx=\"1518\" cy=\"394\" r=\"24\"/></g></svg>\n",CUP="<svg class=\"cup\" viewBox=\"0 0 240 240\" role=\"img\" aria-label=\"A cup of coffee seen from above, with a play sign in it\"><circle cx=\"120\" cy=\"120\" r=\"112\" fill=\"#C6FF3D\"/><g transform=\"rotate(-38 120 120)\"><rect x=\"176\" y=\"103\" width=\"58\" height=\"34\" rx=\"17\" fill=\"#F4F2EC\" stroke=\"#0E0F12\" stroke-width=\"7\"/></g><circle cx=\"120\" cy=\"120\" r=\"76\" fill=\"#F4F2EC\" stroke=\"#0E0F12\" stroke-width=\"7\"/><circle cx=\"120\" cy=\"120\" r=\"59\" fill=\"#0E0F12\"/><path d=\"M106 95L146 120L106 145Z\" fill=\"#C6FF3D\" stroke=\"#C6FF3D\" stroke-width=\"9\" stroke-linejoin=\"round\"/></svg>";
+// plays: Instagram lets this video play inside our page (tested 24 Dec 2026, signed out).
+const IDEAS=[
+{n:1,t:"An outfit and one funny line",d:"You film your outfit in a mirror or lift. The joke is text on screen.",time:"15 min",place:"Any mirror or lift",who:"Just you",v:"reel/DZPk7h5th8X",by:"soumyagulati",plays:1},
+{n:2,t:"My week in outfits",d:"You stand in the same spot for 10 seconds, only on days you go out.",time:"5 min a day",place:"Your front door",who:"Just you",v:"reel/DhO-TZwoMjr",by:"anjali_archives",plays:1},
+{n:3,t:"One piece, three ways",d:"You style one shirt or kurti for work, coffee and dinner.",time:"60 min",place:"Home",who:"Just you",v:"reel/DV8jtMXkg7Y",by:"__.mansimishra.__"},
+{n:4,t:"A useful list over a calm clip",d:"You film one quiet clip. The list goes in the caption.",time:"15 min",place:"Anywhere quiet",who:"Just you",v:"reel/Dfup9kgR1v2",by:"soumyagulati"},
+{n:5,t:"One look, one take",d:"You walk or turn once in a well-lit place.",time:"20 min",place:"A well-lit place",who:"You and a friend",v:"p/Dg1moR3hRU2",by:"aditeehehehehe",plays:1},
+{n:6,t:"Only your hands and your coffee",d:"You film your cup, with a line that is very you. No face.",time:"15 min",place:"Home or a cafe",who:"Just you",v:"reel/DY9THqSh5cw",by:"sunidhishots",plays:1},
+{n:7,t:"A silly joke with an object",d:"You pose very seriously with something funny.",time:"15 min",place:"Home",who:"Just you",v:"reel/DgJwJ3Mq-Tj",by:"sunidhishots"},
+{n:8,t:"A numbered Delhi cafe series",d:"You film the place, the coffee and your outfit. Your honest voice-over comes later, at home.",time:"45 min each",place:"A new cafe each time",who:"Just you, or a friend",v:"reel/DgxXsEWxTih",by:"tableforonedelhi",plays:1},
+{n:9,t:"Delhi places for one mood",d:"You talk at home. We add clips you already have.",time:"30 min",place:"Home",who:"Just you",v:"reel/DgcwAw3N575",by:"tableforonedelhi",plays:1},
+{n:10,t:"Dressed up, then the real version",d:"You film two short clips: ready to go out, then tired the next morning.",time:"15 min",place:"Home",who:"Just you",v:"reel/DfPXYVRSFJn",by:"__.mansimishra.__"},
+{n:11,t:"Talk as you walk into a cafe",d:"You hold the phone and talk while people are around.",time:"30 min",place:"A cafe",who:"Just you",v:"reel/DhCfGCSNndA",by:"crunchy_aesthetics"},
+{n:12,t:"Teach one styling trick",d:"You hold the mic and explain one trick in Hinglish.",time:"40 min",place:"Home",who:"Just you",v:"reel/DgB2Qy2BCGg",by:"vanshiikaadhawan",plays:1}];
+const RATE={love:"Love it",maybe:"Maybe",no:"No"};
+
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LINK=location.hash.slice(1),KEY="wt-usual-"+LINK.slice(0,8);
+// A holds every answer: r1..r12 (love, maybe, no), t1..t12 (her line), first [ids], never (id or 0), p1 and p2 (yes, no, else), p1Who, p2Who
+let A={},pos="",NAME="",PEOPLE=[],NOTES={},here="",dirty={},sending={},posDirty=false,finish=false,busy=false,fails=0,timer,closed=false;
+const pending=()=>posDirty||finish||Object.keys(dirty).length>0;
+function backup(){try{const d={};for(const k in {...sending,...dirty})d[k]=A[k]??null;Object.keys(d).length?localStorage.setItem(KEY,JSON.stringify(d)):localStorage.removeItem(KEY)}catch(e){}}
+function restore(){try{const d=JSON.parse(localStorage.getItem(KEY))||{};for(const k in d){A[k]=d[k];dirty[k]=1}}catch(e){}}
+async function call(p){const a=new AbortController(),t=setTimeout(()=>a.abort(),25000);
+  try{return await(await fetch(API,{method:"POST",credentials:"omit",signal:a.signal,body:JSON.stringify({app:"ideas",k:LINK,...p})})).json()}finally{clearTimeout(t)}}
+function put(k,v){A[k]=v;dirty[k]=1;later()}
+function later(){backup();status();clearTimeout(timer);timer=setTimeout(flush,fails?Math.min(30000,1000*2**fails):700)}
+async function flush(){clearTimeout(timer);if(busy||closed||!pending())return;busy=true;const mine=dirty,fin=finish,changes={};
+  for(const k in mine)changes[k]=A[k]??null;sending=mine;dirty={};posDirty=finish=false;status();
+  try{const r=await call({changes,pos,finish:fin});if(r&&r.closed){closed=true;Object.assign(dirty,mine)}else if(!r||!r.ok)throw 0;fails=0}
+  catch(e){fails++;Object.assign(dirty,mine);posDirty=true;finish=finish||fin}
+  busy=false;sending={};backup();status();if(pending()&&!closed)fails?later():flush()}
+function status(){const e=$("#st"),bad=fails||closed,safe=!pending()&&!busy;
+  if(e)e.textContent=closed?"This page is closed, so this is not saved. Please message us.":fails?"Not saved yet. We will try again.":!answered()||(/^i\d/.test(here)&&!A["r"+here.slice(1)])||(here==="end"&&safe)?"":safe?"Saved":"Saving…";
+  const g=$("#got");if(g)g.textContent=safe&&!bad?"Got it.":""}
+addEventListener("online",flush);document.addEventListener("visibilitychange",()=>{if(document.hidden)flush()});
+
+const pic=(n,l)=>`<svg viewBox="0 0 100 100" ${l?`role="img" aria-label="${esc(l)}"`:'aria-hidden="true"'}><use href="#idea-${n}"/></svg>`;
+const ICON=p=>`<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const CLOCK=ICON('<circle cx="13" cy="13" r="10"/><path d="M13 7V13L17 15.5"/>'),PIN=ICON('<path d="M13 24Q4 15 4 10.5A9 9 0 0 1 22 10.5Q22 15 13 24Z"/><circle cx="13" cy="10.5" r="2.6"/>'),WHO=ICON('<circle cx="13" cy="8" r="5"/><path d="M3.5 23Q4.500 15.5 13 15.5T22.5 23"/>');
+const by=n=>IDEAS.find(i=>i.n==n),rated=x=>IDEAS.filter(i=>A["r"+i.n]===x);
+const answered=()=>IDEAS.filter(i=>A["r"+i.n]).length;
+// Her favourites; with fewer than three, her Maybes join them.
+const cands=()=>{const l=rated("love");return l.length<3?[...l,...rated("maybe")]:l};
+const first=()=>(A.first||[]).filter(n=>cands().some(i=>i.n===n));
+const tidy=()=>{const f=first();if((A.first||[]).length!==f.length)put("first",f);if(A.never&&f.includes(A.never))put("never",null)};
+const others=()=>[...rated("no"),...rated("maybe"),...rated("love")].filter(i=>!first().includes(i.n));
+const STEPS=()=>["",...IDEAS.map(i=>"i"+i.n),...(cands().length?["first"]:[]),...(others().length?["never"]:[]),...(PEOPLE.length?["names"]:[]),"end"];
+const next=()=>{const s=STEPS();return s[s.indexOf(here)+1]||"end"},prev=()=>{const s=STEPS();return s[Math.max(0,s.indexOf(here)-1)]};
+function go(h){if(h===here)return;history.pushState({h},"");show(h)}
+function show(h){if(!STEPS().includes(h))h="i1";here=h;if(h&&pos!==h){pos=h;posDirty=true;later()}
+  document.body.className=h===""?"open":h==="end"?"end":"idea";
+  h===""?opening():h==="first"?pickFirst():h==="never"?pickNever():h==="names"?names():h==="end"?(finish=true,later(),ending()):idea(by(h.slice(1)));
+  scrollTo(0,0);const t=$("h1,h2");t.tabIndex=-1;t.focus({preventScroll:true});status()}
+const top_=(l,extra)=>{const p=(answered()+(extra||0))/15*100;return `<header class="top"><div class="wrap"><button class="back" aria-label="Back"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5L8 13L16 21"/></svg></button><div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p)}"><i style="width:${p}%"></i></div><span class="n">${l}</span></div></header>`};
+const dock=(inner,label,off)=>`<div class="dock"><div class="wrap">${inner}<button class="go" id="next" ${off?"hidden":""}>${label}</button><p class="small st" id="st" role="status"></p></div></div>`;
+function wireNav(){$(".back").onclick=()=>go(prev());$("#next").onclick=()=>go(next())}
+const app=()=>$("#app");
+
+function opening(){const b=answered();app().innerHTML=`<main class="wrap">${MARK}${CUP}<h1>${b?"Welcome back, "+esc(NAME)+".":"What’s your usual?"}</h1><p>${b?"Your answers are still here.":"Your cafe knows your order. We want to know your kind of video."}</p>${b?"":`<p><b>Twelve videos you could make. Tell us which ones feel like you.</b></p>`}<button class="go" id="go">${b?"Carry on":"Start"}</button><p class="small">${b?"Stop any time. Open the same link to come back.":"About 10 minutes, we think. You can stop and come back."}</p></main>`;
+  $("#go").onclick=()=>{const u=IDEAS.find(i=>!A["r"+i.n]);go(b&&STEPS().includes(pos)&&pos&&(!u||+pos.slice(1)<=u.n)?pos:u?"i"+u.n:pos||"i1")}}
+
+// Reasons for this idea. They load with the answers and are never in the public file.
+const why=w=>w?`<section class="why">${w.once?`<p class="small once">${esc(w.once)}</p>`:""}<h3>Why it is good</h3><p>${esc(w.good)}</p><h3>Why it can work for you</h3><p>${esc(w.you)}</p><dl><div><dt>Did it do better than usual for them?</dt><dd>${esc(w.outlier)}</dd></div><div><dt>Same song?</dt><dd>${esc(w.song)}</dd></div><div><dt>Same caption?</dt><dd>${esc(w.caption)}</dd></div></dl></section>`:"";
+function idea(i){const r="r"+i.n,url=`https://www.instagram.com/${i.v}/`;
+  app().innerHTML=top_(i.n+" of 12")+`<main class="wrap"><h2>${esc(i.t)}</h2><p class="do">${esc(i.d)}</p>${i.n===1?`<p class="small">The video shows the type. Yours will have your clothes, your places and your words.</p>`:""}${i.plays?"":`<a class="watch" href="${url}" target="_blank" rel="noopener noreferrer">Watch on Instagram</a><p class="small">Then come back here to answer.</p>`}
+<div class="vid"><iframe src="${url}embed/" title="Example video by @${esc(i.by)}" height="626" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>
+${i.plays?`<a class="link" href="${url}" target="_blank" rel="noopener noreferrer">Not playing? Open in Instagram</a>`:""}
+${why(NOTES[i.n])}<ul class="facts"><li>${CLOCK}${esc(i.time)}</li><li>${PIN}${esc(i.place)}</li><li>${WHO}${esc(i.who)}</li></ul><p class="small">Time and place are our guess.</p>
+<div class="say" ${A[r]?"":"hidden"}><label for="t">What would make it easier, or more you?</label><textarea id="t" maxlength="1500" placeholder="Only if you want to">${esc(A["t"+i.n]||"")}</textarea></div></main>`
+  +dock(`<div class="pick" role="group" aria-label="Does this feel like you?">${Object.keys(RATE).map((x,j)=>`<button data-r="${x}" aria-pressed="${A[r]===x}"><svg viewBox="0 0 32 28" aria-hidden="true"><use href="#cup-${["full","half","empty"][j]}"/></svg>${RATE[x]}</button>`).join("")}</div>`,i.n<12?"Next idea":"Next",!A[r]);
+  wireNav();$("#t").oninput=e=>put("t"+i.n,e.target.value);
+  document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{put(r,b.dataset.r);tidy();document.querySelectorAll("[data-r]").forEach(x=>x.setAttribute("aria-pressed",x===b));$(".say").hidden=$("#next").hidden=false;$(".top .bar i").style.width=answered()/15*100+"%"})}
+// Instagram tells the page how tall its frame is.
+addEventListener("message",e=>{if(e.origin!=="https://www.instagram.com")return;const f=$(".vid iframe");if(!f||e.source!==f.contentWindow)return;
+  try{const d=typeof e.data==="string"?JSON.parse(e.data):e.data,h=d.type==="MEASURE"&&d.details&&+d.details.height;if(h>200&&h<2000)f.height=Math.ceil(h)}catch(x){}});
+
+const row=(i,on,badge)=>`<li><button class="row" data-n="${i.n}" aria-pressed="${on}">${pic(i.n)}<span><b>${esc(i.t)}</b><span class="small">${esc(i.time)}</span></span><i class="num" aria-hidden="true">${badge||""}</i></button></li>`;
+function pickFirst(){const c=cands(),max=Math.min(3,c.length),draw=()=>{const f=first();
+    $("#rows").innerHTML=c.map(i=>row(i,f.includes(i.n),f.indexOf(i.n)+1||"")).join("");$("#next").hidden=!f.length;
+    $("#cnt").textContent=`${f.length} of ${max} picked`;
+    document.querySelectorAll(".row").forEach(b=>b.onclick=()=>{const n=+b.dataset.n;let v=first();if(v.includes(n))v=v.filter(x=>x!==n);else if(v.length<3)v=[...v,n];else{$("#cnt").textContent="That is three. Tap one to take it out.";return}put("first",v);tidy();draw();$(`[data-n="${n}"]`).focus({preventScroll:true})})};
+  app().innerHTML=top_("Almost",1)+`<main class="wrap"><h2>${c.length===1?"Would you film this one first?":c.length===2?"Which would you film first?":"Which three would you film first?"}</h2><p class="do">${c.length>2?"Pick up to three, in your order.":c.length>1?"Tap them in your order. One is fine too.":"Tap it if yes."}</p><ul class="rows" id="rows"></ul></main>`+dock(`<p class="small" id="cnt" role="status"></p>`,"Next");
+  wireNav();draw();if(!first().length){$("#next").hidden=false;$("#next").textContent="Skip";}
+  $("#rows").addEventListener("click",()=>{$("#next").hidden=false;$("#next").textContent=first().length?"Next":"Skip"})}
+function pickNever(){const o=others();app().innerHTML=top_("Almost",2)+`<main class="wrap"><h2>Is there one you would never put your name on?</h2><ul class="rows never">${o.map(i=>row(i,A.never===i.n,A.never===i.n?"✓":"")).join("")}<li><button class="row none" data-n="0" aria-pressed="${A.never===0}"><span><b>None of these</b></span><i class="num" aria-hidden="true">${A.never===0?"✓":""}</i></button></li></ul></main>`+dock("",A.never==null?"Skip":"Next");
+  wireNav();document.querySelectorAll(".row").forEach(b=>b.onclick=()=>{put("never",+b.dataset.n);document.querySelectorAll(".row").forEach(x=>{x.setAttribute("aria-pressed",x===b);x.querySelector(".num").textContent=x===b?"✓":""});$("#next").textContent="Next"})}
+function names(){app().innerHTML=top_("Last one",2.5)+`<main class="wrap"><h2>Did we find the right people?</h2>${PEOPLE.map(([k,n,h])=>`<section class="ask" id="${k}"><p>In your form you wrote “${esc(n)}”. Did you mean <a class="link" href="https://www.instagram.com/${encodeURIComponent(h)}/" target="_blank" rel="noopener noreferrer">@${esc(h)}</a>?</p><div class="pick ask3" role="group" aria-label="Did you mean @${esc(h)}?">${[["yes","Yes"],["no","No"],["else","Someone else"]].map(([v,l])=>`<button data-v="${v}" aria-pressed="${A[k]===v}">${l}</button>`).join("")}</div><div class="say" ${A[k]==="else"?"":"hidden"}><label for="${k}-w">Who did you mean?</label><input id="${k}-w" type="text" maxlength="200" placeholder="Name or @, if you remember" value="${esc(A[k+"Who"]||"")}"></div></section>`).join("")}</main>`+dock("","Finish");
+  wireNav();
+  PEOPLE.forEach(([k])=>{const s=$("#"+k);s.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{put(k,b.dataset.v);s.querySelectorAll("[data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b));s.querySelector(".say").hidden=b.dataset.v!=="else"});s.querySelector("input").oninput=e=>put(k+"Who",e.target.value)})}
+function ending(){const f=first().map(by);app().innerHTML=`<main class="wrap">${MARKD}<h1>Thank you, ${esc(NAME)}. <span id="got"></span></h1><p class="out">${f.length?"Now we know your order.":"Nothing felt right? That helps too. We will bring new ideas."}</p><p class="out st" id="st" role="status"></p>${f.length?`<section class="slip"><h2>${esc(NAME)}’s usual</h2><ol>${f.map(i=>`<li>${pic(i.n)}<div><b>${esc(i.t)}</b><span class="small">${esc(i.time)}</span></div></li>`).join("")}</ol><div class="bar"><i></i></div><p class="small">We will plan with ${f.length>1?"these":"this one"} first. Changed your mind? Go back any time.</p></section>`:""}<button class="again" id="again">Change my answers</button></main>`;$("#again").onclick=()=>go("i1")}
+
+function note(t,again){document.body.className="open";app().innerHTML=`<main class="wrap">${MARK}${CUP}<h1 class="mid">${t}</h1>${again?'<button class="go" id="go">Try again</button>':""}</main>`;if(again)$("#go").onclick=start}
+async function start(){if(!LINK)return note("Please open the full link we sent you.");note("One moment…");let r;
+  try{r=await call({load:1})}catch(e){}
+  if(!r||(!r.ok&&!r.closed&&!r.denied))return note("We could not open your page. Please check your connection.",1);
+  if(r.closed)return note("This page is closed. Please message Watchthrough.");if(r.denied)return note("Please open the full link we sent you.");
+  A=r.state.a;pos=r.state.pos||"";NAME=r.name;PEOPLE=r.people||[];NOTES=r.notes||{};restore();history.replaceState({h:""},"");here="?";show("");if(pending())flush()}
+addEventListener("popstate",e=>{if(NAME)show((e.state&&e.state.h)||"")});addEventListener("hashchange",()=>location.reload());
+start();
+
+</script></body></html>
