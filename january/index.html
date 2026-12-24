@@ -79,6 +79,10 @@ function paint(){
  const x=DAYS.find(q=>q.d===day);let on=0;x.i.forEach((_,i)=>{const v=!!A['film_'+day+'_'+i],b=$('[data-t="film_'+day+'_'+i+'"]');if(b)b.setAttribute('aria-pressed',v);on+=v});
  const n=on===x.i.length?PIECES.length:on;PIECES.forEach((p,i)=>$('.side .'+p).classList.toggle('on',i<n));
  const g=Object.keys(TITLES).filter(k=>A[k]).length;$('#sum').textContent=g===16?'All 16 posts have your answer.':g?g+' of 16 posts have your answer. You can go back any time.':'You have not answered any post yet. You can go back any time.'}
+function text(){const L=['My plan'],q=(k,t)=>{if(A[k])L.push(t+': '+A[k])};
+ q('idea','Does it sound like me');q('idea_words','In my words');L.push('');
+ for(const k in TITLES)L.push(TITLES[k]+': '+(A[k]||'no answer yet')+(A[k]==='Change it'&&A[k+'_change']?'. '+A[k+'_change']:''));
+ L.push('');q('brand','Brand work waiting');q('brand_details','Brand details');q('four_pm','Saturday around 4 pm');q('funny_line','My line');return L.join('\n')}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.go)return go(+b.dataset.go);
  if(b.dataset.day){card(b.dataset.day);if(!b.closest('.days'))go(21);return}
@@ -90,7 +94,7 @@ $$('textarea[data-k]').forEach(t=>{t.value=A[t.dataset.k]||'';t.oninput=()=>{A[t
 $('#dx').onclick=()=>$('#dlg').close();$('#dlg').addEventListener('close',()=>$('#dv').textContent='');
 $('#prev').onclick=()=>go(at-1);$('#next').onclick=()=>go(at+1);$('#print').onclick=()=>print();
 $('#allgood').onclick=()=>{for(const k in TITLES)if(!A[k])A[k]='Good';save()};
-$('#copy').onclick=()=>{A.finished=true;keep();status()};
+copier(text);$('#copy').onclick=()=>{A.finished=true;keep();status()};
 addEventListener('keydown',e=>{if($('#dlg').open||/TEXTAREA/.test(e.target.tagName)||e.target.closest('.strip,.tw'))return;if(e.key==='ArrowRight'||e.key==='PageDown')go(at+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(at-1)});
 let tx,ty,ok;addEventListener('touchstart',e=>{ok=!e.target.closest('.strip,.days,.tw,textarea,dialog');tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',e=>{if(!ok)return;const x=e.changedTouches[0].clientX-tx,y=e.changedTouches[0].clientY-ty;if(Math.abs(x)>60&&Math.abs(x)>2*Math.abs(y))go(at+(x<0?1:-1))},{passive:true});
@@ -109,7 +113,11 @@ async function flush(){clearTimeout(timer);if(busy||!pending())return;busy=true;
   busy=false;sending={};backup();status();if(pending())fails?later():flush()}
 function status(){const s=el("#st"),safe=!pending()&&!busy,t=fails?"Not saved yet. We will try again.":safe?"Saved":"Saving…";
   if(s){s.textContent=t;s.className="on"+(fails?" bad":"");clearTimeout(hide);if(safe&&!fails)hide=setTimeout(()=>s.className="",1800)}
-  const c=el("#cp");if(c&&A.finished)c.textContent=safe&&!fails?"Your answers are saved. You can close this page.":t}
+  const c=el("#cp"),b=el("#again2");if(!c||!b)return;c.dataset.t??=c.textContent;b.hidden=!fails;if(!fails)el("#out").hidden=true;
+  el("#copy").hidden=!!fails&&!!A.finished;if(fails&&c.closest(".s").classList.contains("on"))s.className="";
+  c.textContent=fails?"Not saved yet. Keep this page open, or copy your answers.":!A.finished?c.dataset.t:safe?"Saved. We have your order. Changed your mind? Come back any time.":t}
+function copier(text){el("#cp").insertAdjacentHTML("afterend",'<button class="go" id="again2" hidden>Copy my answers</button><textarea id="out" readonly hidden aria-label="Your answers"></textarea>');
+  el("#again2").onclick=async()=>{const o=el("#out");let ok=0;try{await navigator.clipboard.writeText(text());ok=1}catch(e){}o.value=text();o.hidden=!!ok;if(!ok)o.select();el("#cp").textContent=ok?"Copied. Now paste them into our chat.":"Please copy the text below and paste it into our chat."}}
 addEventListener("online",flush);document.addEventListener("visibilitychange",()=>{if(document.hidden)flush()});addEventListener("hashchange",()=>location.reload());
 function note(t,again){el("#msg").textContent=t;el("#again").hidden=!again}
 const text64=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,"")),c=>c.charCodeAt(0)));
